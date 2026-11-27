@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Schnelltest Quiz</title>
+<style>
+@font-face{font-family:Alexandria;src:url('../../.claude/skills/sprachtreff-brand/assets/fonts/Alexandria[wght].ttf');font-weight:100 900}
+@font-face{font-family:Readex;src:url('../../.claude/skills/sprachtreff-brand/assets/fonts/ReadexPro[HEXP,wght].ttf');font-weight:160 700}
+@font-face{font-family:SpaceMono;src:url('../../.claude/skills/sprachtreff-brand/assets/fonts/SpaceMono-Bold.ttf');font-weight:700}
+:root{--ink:#0B0A0B;--red:#EB0209;--deep:#B00008;--gold:#F9C900;--cream:#FFF6E5;--paper:#FFFFFF;--graphite:#2B2B2E;--sand:#F6E6C4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;display:flex;flex-direction:column;gap:40px;padding:40px;align-items:center}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--cream);color:var(--ink);font-family:Alexandria,sans-serif;flex:none}
+.ar{font-family:Alexandria;direction:rtl}
+/* corner blob + timer, from the reference idea */
+.blob{position:absolute;right:-170px;top:-170px;width:560px;height:560px;border-radius:50%;background:var(--sand)}
+.timer{position:absolute;right:86px;top:78px;width:150px;height:150px}
+.timer svg{width:150px;height:150px;transform:rotate(-90deg)}
+.timer .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:54px;line-height:1}
+.timer .num small{font-family:SpaceMono;font-size:17px;letter-spacing:2px;margin-top:6px;color:var(--graphite)}
+.logo{position:absolute;left:80px;top:96px;width:300px}
+.pill{display:inline-flex;align-items:center;gap:14px;background:var(--red);color:#fff;border-radius:999px;padding:14px 30px;font-family:SpaceMono;font-size:24px;letter-spacing:2px}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.main{position:absolute;left:80px;right:80px;top:322px}
+h1{font-weight:800;font-size:92px;line-height:1.08;letter-spacing:-2px;margin-top:34px}
+.hl{display:inline-block;background:var(--gold);border-radius:22px;padding:2px 26px 12px;margin-top:10px;box-shadow:0 8px 0 #E0AE00}
+.sub{display:flex;justify-content:space-between;align-items:baseline;margin-top:34px;font-family:Readex;font-weight:500;font-size:30px;color:var(--graphite)}
+.sub .ar{font-family:Readex;font-weight:600}
+.card{margin-top:30px;background:var(--paper);border-radius:40px;padding:32px 34px 36px;box-shadow:0 24px 60px rgba(120,80,0,.12)}
+.card .top{display:flex;justify-content:space-between;font-family:SpaceMono;font-size:20px;letter-spacing:2px;margin-bottom:22px}
+.card .top b{color:var(--red)} .card .top span{color:#9a958c}
+.opt{display:flex;align-items:center;gap:26px;border:2px solid #EEE6D6;border-radius:26px;padding:20px 24px;margin-top:16px;font-size:40px;font-weight:600;background:#fff}
+.opt .k{width:60px;height:60px;border-radius:16px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-family:SpaceMono;font-size:26px;flex:none}
+.opt .t{flex:1} .opt .t.ar{font-family:Readex;font-weight:600;text-align:left}
+.opt.ok{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt.ok .k{background:var(--gold);color:var(--ink)}
+.opt.no{opacity:.38}
+.opt .check{width:46px;height:46px;flex:none}
+.foot{position:absolute;left:80px;right:80px;bottom:70px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.foot .ar{font-family:Readex;font-weight:700;font-size:30px;color:var(--ink)}
+.next{display:flex;align-items:center;gap:14px;font-family:SpaceMono;font-size:22px;letter-spacing:2px;color:var(--red)}
+/* reveal slide: compact header, tip as a German | Darija table */
+.reveal .main{top:290px}
+.reveal h1{font-size:66px;margin-top:24px;letter-spacing:-1px}
+.reveal .hl{border-radius:18px;padding:0 20px 8px;box-shadow:0 6px 0 #E0AE00}
+.reveal .card{margin-top:26px;padding:26px 30px 30px}
+.reveal .opt{padding:12px 20px;font-size:36px;margin-top:12px}
+.tip{margin-top:24px;background:var(--paper);border-radius:32px;padding:20px 34px 24px}
+.tip .row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:2px dashed #EEE6D6;font-size:32px}
+.tip .row:last-child{border-bottom:0}
+.tip .de{font-weight:700;color:var(--red)}
+.tip .row .ar{font-family:Readex;font-weight:600;color:var(--ink)}
+.tip .note{font-family:Readex;font-weight:500;font-size:28px;line-height:1.6;color:var(--graphite);direction:rtl;text-align:right;padding-top:12px}
+.tip .note b{font-family:Alexandria;font-weight:700;color:var(--ink);unicode-bidi:isolate;direction:ltr}
+/* sign-off slide */
+.dark{background:var(--ink);color:#fff}
+.dark .logo{width:340px;left:50%;transform:translateX(-50%);top:110px}
+.end{position:absolute;left:80px;right:80px;top:360px;text-align:center}
+.end h2{font-weight:900;font-size:96px;line-height:1.25}
+.end .de{margin-top:22px;font-weight:800;font-size:46px;letter-spacing:1px;color:var(--gold)}
+.levels{display:flex;justify-content:center;gap:18px;margin-top:46px}
+.levels span{width:120px;height:84px;border-radius:22px;border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:38px;color:var(--gold)}
+.services{margin-top:40px;font-family:SpaceMono;font-size:23px;letter-spacing:3px;color:#cfcac0}
+.services i{color:var(--red);font-style:normal;padding:0 10px}
+.slogan{display:inline-block;margin-top:56px;background:var(--red);border-radius:999px;padding:16px 56px 26px;font-weight:800;font-size:58px;box-shadow:0 10px 0 var(--deep)}
+.info{position:absolute;left:0;right:0;bottom:84px;text-align:center}
+.info .fr{font-family:SpaceMono;font-size:22px;letter-spacing:3px;color:#cfcac0;margin-bottom:22px}
+.phones{display:flex;justify-content:center;gap:22px}
+.phones span{display:flex;align-items:center;gap:14px;background:var(--red);color:#fff;border-radius:999px;padding:16px 32px;font-family:SpaceMono;font-size:34px}
+.phones svg{width:36px;height:36px;flex:none}
+</style>
+</head>
+<body>
+<div id="slides"></div>
+<script>
+const LOGO='../../library/brand-logos/sprachtreff/';
+const WA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+const PHONE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>';
+const CHECK='<svg class="check" viewBox="0 0 24 24" fill="none" stroke="#F9C900" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const ARROW='<svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h34M26 3l10 9-10 9"/></svg>';
+
+function timer(sec){
+  const C=2*Math.PI*62, frac=sec/10;
+  return `<div class="timer"><svg viewBox="0 0 150 150">
+    <circle cx="75" cy="75" r="62" fill="#fff" stroke="#EADBB9" stroke-width="12"/>
+    <circle cx="75" cy="75" r="62" fill="none" stroke="#EB0209" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*frac} ${C}"/></svg>
+    <div class="num">${sec}<small>SEK.</small></div></div>`;
+}
+function head(){return `<div class="blob"></div><img class="logo" src="${LOGO}logo_full_transparent.png">`}
+function opts(list,correct,reveal){
+  return list.map((o,i)=>{
+    const k='ABC'[i], ok=reveal&&i===correct, cls=reveal?(ok?'ok':'no'):'';
+    return `<div class="opt ${cls}"><div class="k">${k}</div><div class="t ${o.ar?'ar':''}">${o.t}</div>${ok?CHECK:''}</div>`;
+  }).join('');
+}
+function quiz(q,n,reveal){
+  return `<section class="slide ${reveal?'reveal':''}">${head()}${timer(reveal?0:9)}
+  <div class="main">
+    <div class="pill"><i></i>${reveal?'AUFLÖSUNG':'SCHNELLTEST'} · ${n}/2</div>
+    <h1>${q.h}<br><span class="hl">${q.hl}</span></h1>
+    ${reveal?'':`<div class="sub"><span>Wähle die richtige Antwort:</span><span class="ar">اختار الجواب الصحيح</span></div>`}
+    <div class="card"><div class="top"><b>${reveal?'RICHTIG IST':'DEINE ANTWORT'}</b><span>0${n} / 02</span></div>${opts(q.o,q.c,reveal)}</div>
+    ${reveal?`<div class="tip">${q.tip.map(r=>`<div class="row"><span class="de">${r[0]}</span><span class="ar">${r[1]}</span></div>`).join('')}${q.note?`<div class="note">${q.note}</div>`:''}</div>`:''}
+  </div>
+  ${reveal?'':`<div class="foot"><span class="ar">جاوب فالكومونتير: A ولا B ولا C؟</span><span class="next">LÖSUNG ${ARROW}</span></div>`}
+  ${reveal?`<div class="foot"><span></span><span class="next">WEITER ${ARROW}</span></div>`:''}
+  </section>`;
+}
+const Q=[
+  {h:'Was bedeutet',hl:'„Guten Morgen“?',c:1,
+   o:[{t:'مساء الخير',ar:1},{t:'صباح الخير',ar:1},{t:'تصبح على خير',ar:1}],
+   tip:[['Guten Tag','نهارك سعيد'],['Guten Abend','مساء الخير'],['Gute Nacht','تصبح على خير']]},
+  {h:'Welcher Artikel?',hl:'___ Buch',c:2,
+   o:[{t:'der'},{t:'die'},{t:'das'}],
+   tip:[['das Buch','الكتاب']],
+   note:'نصيحة: حفظ كل كلمة ديما مع الـ <b>Artikel</b> ديالها: <b>der · die · das</b>'}
+];
+const end=`<section class="slide dark"><img class="logo" src="${LOGO}logo_full_white_text.png">
+  <div class="end">
+    <h2 class="ar">بغيتي تتقن<br>الألمانية؟</h2>
+    <div class="de">DEUTSCH LERNEN IN FÈS</div>
+    <div class="levels"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span></div>
+    <div class="services">AUSBILDUNG<i>·</i>VISUM<i>·</i>ARBEITSVERTRAG</div>
+    <div class="slogan ar">حقق الحلم ديالك</div>
+  </div>
+  <div class="info"><div class="fr">POUR PLUS D'INFORMATION</div>
+    <div class="phones"><span>${WA}0601023268</span><span>${PHONE}0535620482</span></div></div>
+</section>`;
+document.getElementById('slides').innerHTML=quiz(Q[0],1,false)+quiz(Q[0],1,true)+quiz(Q[1],2,false)+quiz(Q[1],2,true)+end;
+</script>
+</body>
+</html>
