@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Schnelltest Reel</title>
+<!--
+  Animated 9:16 Reel. Deterministic: window.renderAt(t) draws the frame at t seconds.
+  Render with: node posters/render-video.js posters/2026-11-27-schnelltest-quiz
+  Timeline (s): hook 0-3 | Q1 3-13 (10 s countdown) | A1 13-17 | Q2 17-27 | A2 27-31 | score 31-34 | CTA 34-38
+-->
+<style>
+@font-face{font-family:Alexandria;src:url('../../.claude/skills/sprachtreff-brand/assets/fonts/Alexandria[wght].ttf');font-weight:100 900}
+@font-face{font-family:Readex;src:url('../../.claude/skills/sprachtreff-brand/assets/fonts/ReadexPro[HEXP,wght].ttf');font-weight:160 700}
+@font-face{font-family:SpaceMono;src:url('../../.claude/skills/sprachtreff-brand/assets/fonts/SpaceMono-Bold.ttf');font-weight:700}
+:root{--ink:#0B0A0B;--red:#EB0209;--deep:#B00008;--gold:#F9C900;--cream:#FFF6E5;--sand:#F6E6C4;--graphite:#2B2B2E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:Alexandria,sans-serif;color:var(--ink)}
+.scene{position:absolute;inset:0;display:none}
+.blob{position:absolute;right:-220px;top:-220px;width:720px;height:720px;border-radius:50%;background:var(--sand)}
+.logo{position:absolute;left:80px;top:170px;width:400px}
+.ar{direction:rtl;font-family:Alexandria}
+.pill{position:absolute;left:80px;display:inline-flex;align-items:center;gap:16px;background:var(--red);color:#fff;border-radius:999px;padding:18px 36px;font-family:SpaceMono;font-size:32px;letter-spacing:3px}
+.pill i{width:14px;height:14px;border-radius:50%;background:var(--gold)}
+/* timer */
+.timer{position:absolute;right:80px;top:330px;width:230px;height:230px}
+.timer svg{position:absolute;inset:0;width:230px;height:230px;transform:rotate(-90deg)}
+.timer .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+.timer .n{font-size:96px}
+.timer small{font-family:SpaceMono;font-size:24px;letter-spacing:3px;margin-top:8px;color:var(--graphite)}
+/* question */
+.q{position:absolute;left:80px;right:80px}
+.q h1{font-weight:800;font-size:96px;line-height:1.08;letter-spacing:-2px}
+.hl{display:inline-block;white-space:nowrap;background:var(--gold);border-radius:24px;padding:4px 28px 14px;margin-top:12px;box-shadow:0 9px 0 #E0AE00}
+.sub{position:absolute;left:80px;right:140px;display:flex;justify-content:space-between;font-family:Readex;font-weight:600;font-size:36px;color:var(--graphite)}
+.card{position:absolute;left:80px;right:140px;background:#fff;border-radius:44px;padding:30px 34px 36px;box-shadow:0 26px 70px rgba(120,80,0,.14)}
+.card .top{display:flex;justify-content:space-between;font-family:SpaceMono;font-size:24px;letter-spacing:3px;margin-bottom:14px}
+.card .top b{color:var(--red)} .card .top span{color:#9a958c}
+.opt{display:flex;align-items:center;gap:28px;border:3px solid #EEE6D6;border-radius:28px;padding:20px 26px;margin-top:16px;font-size:50px;font-weight:600;background:#fff;transition:none}
+.opt .k{width:72px;height:72px;border-radius:18px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-family:SpaceMono;font-size:32px;flex:none;color:var(--ink)}
+.opt .t{flex:1} .opt .t.ar{font-family:Readex;font-weight:600;text-align:left}
+.opt .check{width:58px;height:58px;flex:none;opacity:0}
+.hint{position:absolute;left:80px;right:140px;font-family:Readex;font-weight:700;font-size:38px;text-align:center;direction:rtl}
+.tip{position:absolute;left:80px;right:140px;background:#fff;border-radius:36px;padding:16px 38px 20px;box-shadow:0 20px 50px rgba(120,80,0,.12)}
+.tip .row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:3px dashed #EEE6D6;font-size:42px}
+.tip .row:last-child{border-bottom:0}
+.tip .de{font-weight:700;color:var(--red)}
+.tip .row .ar{font-family:Readex;font-weight:600}
+.tip .note{font-family:Readex;font-weight:600;font-size:36px;line-height:1.55;text-align:center;direction:rtl;color:var(--graphite);padding:10px 0}
+.tip .note .lat{direction:ltr;unicode-bidi:isolate;font-family:Alexandria;font-weight:700;color:var(--red)}
+/* hook */
+.hook h1{position:absolute;left:60px;right:60px;top:560px;text-align:center;font-weight:900;font-size:170px;line-height:1.02;letter-spacing:-4px}
+.hook .arbox{position:absolute;left:80px;right:80px;top:960px;background:var(--gold);border-radius:40px;padding:34px 30px 44px;text-align:center;font-weight:800;font-size:76px;line-height:1.3;box-shadow:0 12px 0 #E0AE00}
+.chip{position:absolute;left:50%;transform:translateX(-50%);background:#fff;border-radius:999px;padding:22px 48px;font-weight:800;font-size:46px;white-space:nowrap;box-shadow:0 16px 40px rgba(120,80,0,.14)}
+/* score */
+.bubble{position:absolute;left:80px;right:80px;top:520px;background:#fff;border:6px solid var(--red);border-radius:56px;padding:70px 40px;text-align:center;font-weight:800;font-size:84px;line-height:1.35;box-shadow:16px 16px 0 var(--gold)}
+.scores{position:absolute;left:80px;right:80px;top:1220px;display:flex;justify-content:space-between}
+.scores span{width:280px;height:250px;border-radius:40px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:120px;border:6px solid var(--ink)}
+.scores span:nth-child(2){border-color:var(--red)} .scores span:nth-child(3){border-color:var(--gold)}
+/* CTA */
+.dark{background:var(--ink);color:#fff}
+.end{position:absolute;left:60px;right:60px;text-align:center}
+.levels{display:flex;justify-content:center;gap:20px}
+.levels span{width:160px;height:110px;border-radius:26px;border:4px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:52px;color:var(--gold)}
+.slogan{display:inline-block;background:var(--red);border-radius:999px;padding:22px 70px 34px;font-weight:800;font-size:84px;box-shadow:0 12px 0 var(--deep)}
+.phones{display:flex;justify-content:center;gap:24px}
+.phones span{display:flex;align-items:center;gap:16px;background:var(--red);color:#fff;border-radius:999px;padding:22px 38px;font-family:SpaceMono;font-size:44px}
+.phones svg{width:48px;height:48px;flex:none}
+.flash{position:absolute;inset:0;background:#fff;pointer-events:none;opacity:0}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="flash" id="flash"></div>
+<script>
+const LOGO='../../library/brand-logos/sprachtreff/';
+const WA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+const PHONE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>';
+const CHECK='<svg class="check" viewBox="0 0 24 24" fill="none" stroke="#F9C900" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const R=96, C=2*Math.PI*R;
+
+const Q=[
+ {h:'Was bedeutet',hl:'„Guten Morgen“?',c:1,o:[{t:'مساء الخير',ar:1},{t:'صباح الخير',ar:1},{t:'تصبح على خير',ar:1}],
+  tip:'<div class="row"><span class="de">Guten Tag</span><span class="ar">نهارك سعيد</span></div><div class="row"><span class="de">Guten Abend</span><span class="ar">مساء الخير</span></div><div class="row"><span class="de">Gute Nacht</span><span class="ar">تصبح على خير</span></div>'},
+ {h:'Welcher Artikel?',hl:'___ Buch',c:2,o:[{t:'der'},{t:'die'},{t:'das'}],
+  tip:'<div class="row"><span class="de">das Buch</span><span class="ar">الكتاب</span></div><div class="note">نصيحة: حفظ كل كلمة ديما مع الأداة ديالها<br><span class="lat">der · die · das</span></div>'}
+];
+const TL=[ // scene timeline in seconds
+ {id:'hook',a:0,b:3},{id:'q0',a:3,b:13},{id:'r0',a:13,b:17},{id:'q1',a:17,b:27},{id:'r1',a:27,b:31},{id:'score',a:31,b:34},{id:'cta',a:34,b:38}
+];
+window.DURATION=38;
+
+function timerHTML(){return `<div class="timer"><svg viewBox="0 0 230 230">
+  <circle cx="115" cy="115" r="${R}" fill="#fff" stroke="#EADBB9" stroke-width="18"/>
+  <circle class="arc" cx="115" cy="115" r="${R}" fill="none" stroke="#EB0209" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C} ${C}"/></svg>
+  <div class="num"><span class="n">10</span><small>SEK.</small></div></div>`}
+function head(){return `<div class="blob"></div><img class="logo" src="${LOGO}logo_full_transparent.png">`}
+function quizScene(q,i,reveal){
+  const opts=q.o.map((o,k)=>`<div class="opt" data-k="${k}"><div class="k">${'ABC'[k]}</div><div class="t ${o.ar?'ar':''}">${o.t}</div>${k===q.c?CHECK:''}</div>`).join('');
+  if(!reveal) return `<section class="scene" id="q${i}">${head()}${timerHTML()}
+   <div class="pill a" style="top:420px"><i></i>FRAGE ${i+1}/2</div>
+   <div class="q a" style="top:600px"><h1>${q.h}<br><span class="hl">${q.hl}</span></h1></div>
+   <div class="sub a" style="top:930px"><span>Wähle die richtige Antwort:</span><span class="ar" style="font-family:Readex">اختار الجواب الصحيح</span></div>
+   <div class="card a" style="top:1010px"><div class="top"><b>DEINE ANTWORT</b><span>0${i+1} / 02</span></div>${opts}</div>
+   <div class="hint a" style="top:1530px">جاوب فالكومونتير: A ولا B ولا C؟</div></section>`;
+  return `<section class="scene" id="r${i}">${head()}${timerHTML()}
+   <div class="pill a" style="top:420px"><i></i>LÖSUNG ${i+1}/2</div>
+   <div class="q a" style="top:600px"><h1 style="font-size:80px">${q.h}<br><span class="hl">${q.hl}</span></h1></div>
+   <div class="card a" style="top:840px"><div class="top"><b>RICHTIG IST</b><span>0${i+1} / 02</span></div>${opts}</div>
+   <div class="tip a" style="top:1300px">${q.tip}</div></section>`;
+}
+document.getElementById('stage').innerHTML =
+ `<section class="scene hook" id="hook">${head()}
+   <div class="pill a" style="top:420px"><i></i>SCHNELLTEST</div>
+   <h1 class="a">Teste dein<br>Deutsch!</h1>
+   <div class="arbox ar a">واش كتعرف الألمانية؟<br>جرب راسك</div>
+   <div class="chip a" style="top:1330px">2 Fragen · 10 Sekunden</div></section>`
+ + quizScene(Q[0],0,false)+quizScene(Q[0],0,true)+quizScene(Q[1],1,false)+quizScene(Q[1],1,true)
+ + `<section class="scene" id="score">${head()}
+   <div class="bubble ar a">شحال جبتي؟<br>كتب النتيجة ديالك<br>فالكومونتير</div>
+   <div class="scores a"><span>0/2</span><span>1/2</span><span>2/2</span></div></section>`
+ + `<section class="scene dark" id="cta"><img class="logo a" src="${LOGO}logo_full_white_text.png" style="left:50%;width:520px;top:200px;margin-left:-260px">
+   <div class="end a" style="top:500px"><div class="ar" style="font-weight:900;font-size:130px;line-height:1.25">بغيتي تتقن<br>الألمانية؟</div></div>
+   <div class="end a" style="top:860px;font-weight:800;font-size:64px;color:#F9C900">DEUTSCH LERNEN IN FÈS</div>
+   <div class="end a" style="top:980px"><div class="levels"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span></div></div>
+   <div class="end a" style="top:1130px;font-family:SpaceMono;font-size:32px;letter-spacing:3px;color:#cfcac0">AUSBILDUNG · VISUM · ARBEITSVERTRAG</div>
+   <div class="end a" style="top:1220px"><div class="slogan ar">حقق الحلم ديالك</div></div>
+   <div class="end a" style="top:1420px;font-family:SpaceMono;font-size:30px;letter-spacing:3px;color:#cfcac0">POUR PLUS D'INFORMATION</div>
+   <div class="end a" style="top:1480px"><div class="phones"><span>${WA}0601023268</span><span>${PHONE}0535620482</span></div></div></section>`;
+
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const easeBack=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+
+// staggered entrance for elements with class "a"
+function enter(scene,e){
+  scene.querySelectorAll('.a').forEach((el,i)=>{
+    const p=easeOut((e-0.06*i)/0.35);
+    const base=el.classList.contains('chip')?'translateX(-50%) ':'';
+    el.style.opacity=p; el.style.transform=base+`translateY(${(1-p)*60}px)`;
+  });
+}
+function setTimer(scene,remaining,e,reveal){
+  const arc=scene.querySelector('.arc'), n=scene.querySelector('.n'), t=scene.querySelector('.timer');
+  if(reveal){ arc.style.strokeDashoffset=C; n.textContent='0'; n.style.color='#EB0209';
+    const s=1+0.15*Math.max(0,1-e/0.3); t.style.transform=`scale(${s})`; return; }
+  arc.style.strokeDashoffset=C*(1-remaining/10);
+  const shown=Math.max(1,Math.ceil(remaining-1e-9));
+  n.textContent=shown;
+  const frac=(10-remaining)%1;                 // time since last tick
+  const pop=1+0.28*Math.max(0,1-frac/0.25);
+  const urgent=shown<=3;
+  n.style.transform=`scale(${pop})`;
+  n.style.color=urgent?'#EB0209':'#0B0A0B';
+  arc.style.stroke=urgent?'#EB0209':'#EB0209';
+  t.style.transform=urgent?`scale(${1+0.06*Math.max(0,1-frac/0.35)})`:'none';
+}
+function reveal(scene,q,e){
+  scene.querySelectorAll('.opt').forEach(o=>{
+    const k=+o.dataset.k, p=easeOut((e-0.5)/0.35);
+    if(k===q.c){
+      o.style.background=p>0.5?'#0B0A0B':'#fff'; o.style.borderColor=p>0.5?'#0B0A0B':'#EEE6D6';
+      o.style.color=p>0.5?'#fff':'#0B0A0B'; o.style.transform=`scale(${1+0.05*Math.sin(Math.PI*clamp((e-0.5)/0.5))})`;
+      o.querySelector('.k').style.background=p>0.5?'#F9C900':'#FFF6E5';
+      const c=o.querySelector('.check'); c.style.opacity=p; c.style.transform=`scale(${easeBack((e-0.6)/0.4)})`;
+    } else { o.style.opacity=1-0.62*p; }
+  });
+  const tip=scene.querySelector('.tip'), tp=easeOut((e-1.1)/0.4);
+  tip.style.opacity=tp; tip.style.transform=`translateY(${(1-tp)*80}px)`;
+}
+window.renderAt=function(t){
+  for(const s of TL){
+    const el=document.getElementById(s.id);
+    const on=t>=s.a && t<s.b; el.style.display=on?'block':'none';
+    if(!on) continue;
+    const e=t-s.a;
+    enter(el,e);
+    if(s.id[0]==='q') setTimer(el,10-e,e,false);
+    if(s.id[0]==='r'){ setTimer(el,0,e,true); reveal(el,Q[+s.id[1]],e); }
+    if(s.id==='cta'){ const sl=el.querySelector('.slogan'); sl.style.transform=`scale(${1+0.04*Math.sin(e*4)})`; }
+  }
+  // short white flash at the moment time runs out
+  const f=document.getElementById('flash'); let fo=0;
+  for(const x of [13,27]) if(t>=x && t<x+0.25) fo=0.7*(1-(t-x)/0.25);
+  f.style.opacity=fo;
+};
+window.renderAt(0);
+</script>
+</body>
+</html>
