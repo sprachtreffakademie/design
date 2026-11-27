@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <title>Countdown timer at 0 (Sprachtreff Schnelltest)</title>
+  <!-- empty track: time is up -->
+  <circle cx="150" cy="150" r="124" fill="#FFFFFF" stroke="#EADBB9" stroke-width="24"/>
+  <text x="150" y="168" text-anchor="middle" font-family="Alexandria, 'Cabinet Grotesk', Arial, sans-serif" font-weight="800" font-size="112" fill="#EB0209">0</text>
+  <text x="150" y="214" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="30" letter-spacing="3" fill="#2B2B2E">SEK.</text>
+</svg>
