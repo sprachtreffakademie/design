@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Artikel-Quiz: Apfel</title>
+<!-- 2-slide 1080x1350 post: question + answer. Original cartoon apple drawn in SVG. Render: node posters/render.js posters/2026-11-28-artikel-apfel -->
+<style>
+@font-face{font-family:Alexandria;src:url('../../.claude/skills/sprachtreff-brand/assets/fonts/Alexandria[wght].ttf');font-weight:100 900}
+@font-face{font-family:Readex;src:url('../../.claude/skills/sprachtreff-brand/assets/fonts/ReadexPro[HEXP,wght].ttf');font-weight:160 700}
+@font-face{font-family:SpaceMono;src:url('../../.claude/skills/sprachtreff-brand/assets/fonts/SpaceMono-Bold.ttf');font-weight:700}
+:root{--ink:#0B0A0B;--red:#EB0209;--deep:#B00008;--gold:#F9C900;--cream:#FFF6E5;--sand:#F6E6C4;--graphite:#2B2B2E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ddd;padding:20px;display:flex;flex-direction:column;gap:20px}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--cream);font-family:Alexandria,sans-serif;color:var(--ink)}
+.blob{position:absolute;right:-200px;top:-200px;width:620px;height:620px;border-radius:50%;background:var(--sand)}
+.logo{position:absolute;left:80px;top:64px;width:300px}
+.pill{position:absolute;right:80px;top:82px;display:inline-flex;align-items:center;gap:14px;background:var(--red);color:#fff;border-radius:999px;padding:16px 32px;font-family:SpaceMono;font-size:28px;letter-spacing:3px}
+.pill i{width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.ar{direction:rtl;unicode-bidi:isolate}
+h1{position:absolute;left:80px;right:80px;font-weight:900;letter-spacing:-2px;line-height:1.05}
+.hl{display:inline-block;background:var(--gold);border-radius:22px;padding:0 24px 10px;box-shadow:0 9px 0 #E0AE00}
+.sub{position:absolute;left:80px;right:80px;font-family:Readex;font-weight:600;font-size:40px;color:var(--graphite)}
+.card{position:absolute;left:80px;right:80px;background:#fff;border-radius:48px;box-shadow:0 26px 70px rgba(120,80,0,.14);overflow:hidden}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#F3E6CB 3px,transparent 3.5px);background-size:34px 34px;opacity:.9}
+.word{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:900;font-size:92px;letter-spacing:-1px}
+.gap{display:inline-block;width:190px;border-bottom:10px solid var(--red);margin-right:20px;transform:translateY(-10px)}
+.opts{position:absolute;left:80px;right:80px;display:flex;gap:28px}
+.opt{position:relative;flex:1;height:132px;background:#fff;border:4px solid #EEE6D6;border-radius:34px;display:flex;align-items:center;gap:22px;padding:0 26px;font-weight:800;font-size:60px}
+.opt .k{width:70px;height:70px;border-radius:18px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-family:SpaceMono;font-size:32px;flex:none}
+.opt.ok{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 0 0 10px rgba(249,201,0,.55)}
+.opt.ok .k{background:var(--gold);color:var(--ink)}
+.opt.no{opacity:.42}
+.opt svg{width:52px;height:52px;margin-left:auto;flex:none}
+.hint{position:absolute;left:80px;right:80px;text-align:center;font-family:Readex;font-weight:700;font-size:40px;direction:rtl}
+.badge{position:absolute;background:var(--red);color:#fff;font-weight:800;font-size:44px;border-radius:999px;padding:10px 34px 16px;box-shadow:0 9px 0 var(--deep);transform:rotate(-8deg)}
+.facts{position:absolute;right:48px;top:34px;width:420px;display:flex;flex-direction:column;gap:14px}
+.fact{background:var(--cream);border-radius:26px;padding:12px 26px 14px}
+.fact small{display:block;font-family:SpaceMono;font-size:22px;letter-spacing:3px;color:var(--red);margin-bottom:6px}
+.fact b{font-weight:800;font-size:46px}
+.fact .ar{font-family:Readex;font-weight:700;font-size:42px;display:block;text-align:right}
+.slogan{position:absolute;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;border-radius:999px;padding:12px 56px 22px;font-weight:800;font-size:60px;white-space:nowrap;box-shadow:0 10px 0 var(--deep)}
+.phones{position:absolute;left:80px;right:80px;display:flex;justify-content:center;gap:22px}
+.phones span{display:flex;align-items:center;gap:14px;background:var(--red);color:#fff;border-radius:999px;padding:16px 32px;font-family:SpaceMono;font-size:38px}
+.phones svg{width:42px;height:42px;flex:none}
+</style>
+</head>
+<body>
+
+<!-- Original cartoon apple, reused on both slides -->
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="apple" viewBox="0 0 400 400">
+   <ellipse cx="200" cy="372" rx="125" ry="16" fill="#0B0A0B" opacity=".12"/>
+   <path d="M200 112 C198 86 205 66 216 50" fill="none" stroke="#6B4423" stroke-width="13" stroke-linecap="round"/>
+   <path d="M212 72 C238 40 290 38 308 54 C288 88 240 98 212 72 Z" fill="#4CAF50" stroke="#0B0A0B" stroke-width="8" stroke-linejoin="round"/>
+   <path d="M222 70 C250 62 275 58 296 56" fill="none" stroke="#0B0A0B" stroke-width="5" stroke-linecap="round"/>
+   <path d="M200 112 C150 80 66 96 58 192 C50 292 122 372 170 362 C186 358 192 350 200 350 C208 350 214 358 230 362 C278 372 350 292 342 192 C334 96 250 80 200 112 Z" fill="#EB0209"/>
+   <path d="M296 128 C344 168 344 276 268 352 C306 300 322 222 296 128 Z" fill="#B00008"/>
+   <path d="M200 112 C150 80 66 96 58 192 C50 292 122 372 170 362 C186 358 192 350 200 350 C208 350 214 358 230 362 C278 372 350 292 342 192 C334 96 250 80 200 112 Z" fill="none" stroke="#0B0A0B" stroke-width="10" stroke-linejoin="round"/>
+   <ellipse cx="112" cy="176" rx="20" ry="38" fill="#fff" opacity=".85" transform="rotate(-28 112 176)"/>
+   <circle cx="128" cy="232" r="8" fill="#fff" opacity=".7"/>
+   <ellipse cx="160" cy="228" rx="15" ry="20" fill="#0B0A0B"/>
+   <ellipse cx="240" cy="228" rx="15" ry="20" fill="#0B0A0B"/>
+   <circle cx="165" cy="221" r="5.5" fill="#fff"/>
+   <circle cx="245" cy="221" r="5.5" fill="#fff"/>
+   <ellipse cx="130" cy="268" rx="20" ry="12" fill="#FF8A80" opacity=".9"/>
+   <ellipse cx="270" cy="268" rx="20" ry="12" fill="#FF8A80" opacity=".9"/>
+   <path d="M172 266 C186 292 214 292 228 266" fill="none" stroke="#0B0A0B" stroke-width="9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="spark" viewBox="0 0 40 40"><path d="M20 0 C22 14 26 18 40 20 C26 22 22 26 20 40 C18 26 14 22 0 20 C14 18 18 14 20 0 Z" fill="#F9C900"/></symbol>
+ </defs>
+</svg>
+
+<!-- Slide 1: question -->
+<section class="slide">
+ <div class="blob"></div>
+ <img class="logo" src="../../library/brand-logos/sprachtreff/logo_full_transparent.png" alt="Sprachtreff Akademie">
+ <div class="pill"><i></i>ARTIKEL-QUIZ</div>
+ <h1 style="top:210px;font-size:96px">Der, die <span class="hl">oder das?</span></h1>
+ <div class="sub ar" style="top:345px;text-align:right">شنو هو الأرتيكل ديال هاد الكلمة؟</div>
+ <div class="card" style="top:430px;height:500px">
+  <div class="dots"></div>
+  <svg style="position:absolute;left:50%;top:24px;margin-left:-170px;width:340px;height:340px"><use href="#apple"/></svg>
+  <svg style="position:absolute;left:250px;top:70px;width:46px;height:46px"><use href="#spark"/></svg>
+  <svg style="position:absolute;right:240px;top:250px;width:34px;height:34px"><use href="#spark"/></svg>
+  <svg style="position:absolute;left:300px;top:270px;width:26px;height:26px"><use href="#spark"/></svg>
+  <div class="word" style="top:360px"><span class="gap"></span>Apfel</div>
+ </div>
+ <div class="opts" style="top:975px">
+  <div class="opt"><div class="k">A</div>der</div>
+  <div class="opt"><div class="k">B</div>die</div>
+  <div class="opt"><div class="k">C</div>das</div>
+ </div>
+ <div class="hint" style="top:1150px">جاوب فالكومونتير: A ولا B ولا C؟</div>
+ <div class="hint" style="top:1215px;font-size:32px;font-weight:500;color:var(--graphite)">الجواب فالصفحة الجاية ←</div>
+</section>
+
+<!-- Slide 2: answer + sign-off -->
+<section class="slide">
+ <div class="blob"></div>
+ <img class="logo" src="../../library/brand-logos/sprachtreff/logo_full_transparent.png" alt="Sprachtreff Akademie">
+ <div class="pill"><i></i>LÖSUNG</div>
+ <h1 style="top:210px;font-size:112px"><span class="hl">der</span> Apfel</h1>
+ <div class="card" style="top:400px;height:440px">
+  <div class="dots"></div>
+  <svg style="position:absolute;left:40px;top:40px;width:360px;height:360px"><use href="#apple"/></svg>
+  <div class="badge" style="left:56px;top:340px">RICHTIG!</div>
+  <div class="facts">
+   <div class="fact"><small>BEDEUTUNG</small><span class="ar">التفاحة</span></div>
+   <div class="fact"><small>SINGULAR</small><b>der Apfel</b></div>
+   <div class="fact"><small>PLURAL</small><b>die Äpfel</b></div>
+  </div>
+ </div>
+ <div class="opts" style="top:885px">
+  <div class="opt ok"><div class="k">A</div>der<svg viewBox="0 0 24 24" fill="none" stroke="#F9C900" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+  <div class="opt no"><div class="k">B</div>die</div>
+  <div class="opt no"><div class="k">C</div>das</div>
+ </div>
+ <div class="hint" style="top:1052px;font-size:34px">نصيحة: حفظ ديما الكلمة مع الأرتيكل ديالها</div>
+ <div class="slogan ar" style="top:1120px">حقق الحلم ديالك</div>
+ <div class="phones" style="top:1240px">
+  <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>0601023268</span>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>0535620482</span>
+ </div>
+</section>
+</body>
+</html>
