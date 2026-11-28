@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Deutsch-Quiz Reel</title>
+<!--
+  Rebrand of the user's Canva "DEUTSCH-QUIZ" (Das ist ___ Buch). 9:16, deterministic renderAt(t).
+  Render: node posters/render-video.js posters/2026-11-28-deutsch-quiz
+  Timeline (s): hook 0-3 | question 3-13 (10 s countdown) | answer 13-20 (correct answer shakes) | CTA 20-24
+-->
+<style>
+@font-face{font-family:Alexandria;src:url('../../.claude/skills/sprachtreff-brand/assets/fonts/Alexandria[wght].ttf');font-weight:100 900}
+@font-face{font-family:Readex;src:url('../../.claude/skills/sprachtreff-brand/assets/fonts/ReadexPro[HEXP,wght].ttf');font-weight:160 700}
+@font-face{font-family:SpaceMono;src:url('../../.claude/skills/sprachtreff-brand/assets/fonts/SpaceMono-Bold.ttf');font-weight:700}
+:root{--ink:#0B0A0B;--red:#EB0209;--deep:#B00008;--gold:#F9C900;--cream:#FFF6E5;--sand:#F6E6C4;--graphite:#2B2B2E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:Alexandria,sans-serif;color:var(--ink)}
+.scene{position:absolute;inset:0;display:none}
+.blob{position:absolute;right:-220px;top:-220px;width:720px;height:720px;border-radius:50%;background:var(--sand)}
+.logo{position:absolute;left:80px;top:170px;width:400px}
+.ar{direction:rtl}
+.pill{position:absolute;left:80px;display:inline-flex;align-items:center;gap:16px;background:var(--red);color:#fff;border-radius:999px;padding:18px 36px;font-family:SpaceMono;font-size:32px;letter-spacing:3px}
+.pill i{width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.timer{position:absolute;right:80px;top:330px;width:230px;height:230px}
+.timer svg{position:absolute;inset:0;width:230px;height:230px;transform:rotate(-90deg)}
+.timer .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+.timer .n{font-size:96px}
+.timer small{font-family:SpaceMono;font-size:24px;letter-spacing:3px;margin-top:8px;color:var(--graphite)}
+.q{position:absolute;left:80px;right:80px}
+.q h1{font-weight:800;font-size:104px;line-height:1.1;letter-spacing:-2px}
+.gap{display:inline-block;background:var(--gold);border-radius:22px;padding:0 26px 10px;box-shadow:0 9px 0 #E0AE00;min-width:220px;text-align:center}
+.sub{position:absolute;left:80px;right:80px;display:flex;justify-content:space-between;font-family:Readex;font-weight:600;font-size:36px;color:var(--graphite)}
+.card{position:absolute;left:80px;right:80px;background:#fff;border-radius:44px;padding:30px 34px 36px;box-shadow:0 26px 70px rgba(120,80,0,.14)}
+.card .top{display:flex;justify-content:space-between;font-family:SpaceMono;font-size:24px;letter-spacing:3px;margin-bottom:14px}
+.card .top b{color:var(--red)} .card .top span{color:#9a958c}
+.opt{position:relative;display:flex;align-items:center;gap:28px;border:3px solid #EEE6D6;border-radius:28px;padding:22px 26px;margin-top:18px;font-size:56px;font-weight:700;background:#fff}
+.opt .k{width:76px;height:76px;border-radius:18px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-family:SpaceMono;font-size:34px;flex:none;color:var(--ink)}
+.opt .t{flex:1}
+.opt .mark{width:64px;height:64px;flex:none;opacity:0}
+.badge{position:absolute;right:120px;top:-30px;background:var(--red);color:#fff;font-weight:800;font-size:34px;letter-spacing:1px;border-radius:999px;padding:8px 26px 12px;box-shadow:0 8px 0 var(--deep);opacity:0;transform-origin:center}
+.hint{position:absolute;left:80px;right:80px;font-family:Readex;font-weight:700;font-size:40px;text-align:center;direction:rtl}
+.tip{position:absolute;left:80px;right:80px;background:#fff;border-radius:36px;padding:28px 40px 32px;box-shadow:0 20px 50px rgba(120,80,0,.12);text-align:center}
+.tip .de{font-weight:700;font-size:44px;line-height:1.4}
+.tip .de b{color:var(--red)}
+.tip .note{font-family:Readex;font-weight:600;font-size:38px;line-height:1.55;direction:rtl;color:var(--graphite);margin-top:14px;padding-top:14px;border-top:3px dashed #EEE6D6}
+.tip .lat{direction:ltr;unicode-bidi:isolate;font-family:Alexandria;font-weight:700;color:var(--red)}
+.hook h1{position:absolute;left:60px;right:60px;top:600px;text-align:center;font-weight:900;font-size:170px;line-height:1.02;letter-spacing:-4px}
+.hook .arbox{position:absolute;left:80px;right:80px;top:1000px;background:var(--gold);border-radius:40px;padding:34px 30px 44px;text-align:center;font-weight:800;font-size:76px;line-height:1.3;box-shadow:0 12px 0 #E0AE00}
+.dark{background:var(--ink);color:#fff}
+.end{position:absolute;left:60px;right:60px;text-align:center}
+.levels{display:flex;justify-content:center;gap:20px}
+.levels span{width:160px;height:110px;border-radius:26px;border:4px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:52px;color:var(--gold)}
+.slogan{display:inline-block;background:var(--red);border-radius:999px;padding:22px 70px 34px;font-weight:800;font-size:84px;box-shadow:0 12px 0 var(--deep)}
+.phones{display:flex;justify-content:center;gap:24px}
+.phones span{display:flex;align-items:center;gap:16px;background:var(--red);color:#fff;border-radius:999px;padding:22px 38px;font-family:SpaceMono;font-size:44px}
+.phones svg{width:48px;height:48px;flex:none}
+.flash{position:absolute;inset:0;background:#fff;pointer-events:none;opacity:0}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="flash" id="flash"></div>
+<script>
+const LOGO='../../library/brand-logos/sprachtreff/';
+const WA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+const PHONE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>';
+const CHECK='<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="#F9C900" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const CROSS='<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="#EB0209" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+const R=96, C=2*Math.PI*R;
+const Q={c:0,o:['ein','eine','die']};
+const TL=[{id:'hook',a:0,b:3},{id:'q',a:3,b:13},{id:'r',a:13,b:20},{id:'cta',a:20,b:24}];
+window.DURATION=24;
+
+const timer=()=>`<div class="timer"><svg viewBox="0 0 230 230">
+  <circle cx="115" cy="115" r="${R}" fill="#fff" stroke="#EADBB9" stroke-width="18"/>
+  <circle class="arc" cx="115" cy="115" r="${R}" fill="none" stroke="#EB0209" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C} ${C}"/></svg>
+  <div class="num"><span class="n">10</span><small>SEK.</small></div></div>`;
+const head=()=>`<div class="blob"></div><img class="logo" src="${LOGO}logo_full_transparent.png">`;
+const opts=reveal=>Q.o.map((t,k)=>`<div class="opt" data-k="${k}"><div class="k">${'ABC'[k]}</div><div class="t">${t}</div>${reveal?(k===Q.c?CHECK:CROSS):''}${reveal&&k===Q.c?'<div class="badge">RICHTIG!</div>':''}</div>`).join('');
+
+document.getElementById('stage').innerHTML =
+ `<section class="scene hook" id="hook">${head()}
+   <div class="pill a" style="top:420px"><i></i>DEUTSCH-QUIZ</div>
+   <h1 class="a">Schnell-<br>test!</h1>
+   <div class="arbox ar a">عندك 10 ثواني<br>جاوب بسرعة</div></section>`
+ + `<section class="scene" id="q">${head()}${timer()}
+   <div class="pill a" style="top:420px"><i></i>SCHNELLTEST</div>
+   <div class="q a" style="top:640px"><h1>Das ist <span class="gap">___</span><br>Buch.</h1></div>
+   <div class="sub a" style="top:960px"><span>Wähle die richtige Antwort:</span><span class="ar">اختار الجواب الصحيح</span></div>
+   <div class="card a" style="top:1040px"><div class="top"><b>DEINE ANTWORT</b><span>01 / 01</span></div>${opts(false)}</div>
+   <div class="hint a" style="top:1630px">جاوب فالكومونتير: A ولا B ولا C؟</div></section>`
+ + `<section class="scene" id="r">${head()}${timer()}
+   <div class="pill a" style="top:420px"><i></i>LÖSUNG</div>
+   <div class="q a" style="top:640px"><h1>Das ist <span class="gap" id="fill">___</span><br>Buch.</h1></div>
+   <div class="card a" style="top:960px"><div class="top"><b>RICHTIG IST</b><span>01 / 01</span></div>${opts(true)}</div>
+   <div class="tip" style="top:1545px"><div class="de">„Buch“ ist neutral: <b>das Buch</b><br>Nominativ → <b>ein Buch</b></div>
+     <div class="note"><span class="lat">Buch</span> محايدة <span class="lat">(das)</span>، داكشي كنقولو <span class="lat">ein</span></div></div></section>`
+ + `<section class="scene dark" id="cta"><img class="logo a" src="${LOGO}logo_full_white_text.png" style="left:50%;width:520px;top:200px;margin-left:-260px">
+   <div class="end a" style="top:500px"><div class="ar" style="font-weight:900;font-size:130px;line-height:1.25">بغيتي تتقن<br>الألمانية؟</div></div>
+   <div class="end a" style="top:860px;font-weight:800;font-size:64px;color:#F9C900">DEUTSCH LERNEN IN FÈS</div>
+   <div class="end a" style="top:980px"><div class="levels"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span></div></div>
+   <div class="end a" style="top:1130px;font-family:SpaceMono;font-size:32px;letter-spacing:3px;color:#cfcac0">AUSBILDUNG · VISUM · ARBEITSVERTRAG</div>
+   <div class="end a" style="top:1220px"><div class="slogan ar">حقق الحلم ديالك</div></div>
+   <div class="end a" style="top:1420px;font-family:SpaceMono;font-size:30px;letter-spacing:3px;color:#cfcac0">POUR PLUS D'INFORMATION</div>
+   <div class="end a" style="top:1480px"><div class="phones"><span>${WA}0601023268</span><span>${PHONE}0535620482</span></div></div></section>`;
+
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const easeBack=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+
+function enter(scene,e){
+  scene.querySelectorAll('.a').forEach((el,i)=>{
+    const p=easeOut((e-0.06*i)/0.35);
+    el.style.opacity=p; el.style.transform=`translateY(${(1-p)*60}px)`;
+  });
+}
+function setTimer(scene,rem,e,done){
+  const arc=scene.querySelector('.arc'), n=scene.querySelector('.n'), t=scene.querySelector('.timer');
+  if(done){ arc.style.opacity=0; n.textContent='0'; n.style.color='#EB0209'; n.style.transform='none';
+    t.style.transform=`scale(${1+0.15*Math.max(0,1-e/0.3)})`; return; }
+  arc.style.opacity=1; arc.style.strokeDashoffset=C*(1-rem/10);
+  const shown=Math.max(1,Math.ceil(rem-1e-9)); n.textContent=shown;
+  const frac=(10-rem)%1, urgent=shown<=3;
+  n.style.transform=`scale(${1+0.28*Math.max(0,1-frac/0.25)})`;
+  n.style.color=urgent?'#EB0209':'#0B0A0B';
+  t.style.transform=urgent?`scale(${1+0.06*Math.max(0,1-frac/0.35)})`:'none';
+}
+// Shake: two bursts of a decaying left-right wobble (at 0.7 s and 2.6 s into the answer scene)
+function shake(e){
+  let x=0, r=0;
+  for(const s of [0.7,2.6]){
+    const d=e-s; if(d<0||d>0.7) continue;
+    const amp=1-d/0.7, w=Math.sin(d*2*Math.PI*7);
+    x+=26*amp*w; r+=2.2*amp*w;
+  }
+  return {x,r};
+}
+function reveal(scene,e){
+  const p=easeOut((e-0.4)/0.3);
+  scene.querySelectorAll('.opt').forEach(o=>{
+    const k=+o.dataset.k, m=o.querySelector('.mark');
+    if(k===Q.c){
+      const on=p>0.5;
+      o.style.background=on?'#0B0A0B':'#fff'; o.style.borderColor=on?'#0B0A0B':'#EEE6D6'; o.style.color=on?'#fff':'#0B0A0B';
+      o.querySelector('.k').style.background=on?'#F9C900':'#FFF6E5';
+      const {x,r}=shake(e), pulse=1+0.06*Math.sin(Math.PI*clamp((e-0.4)/0.5));
+      o.style.transform=`translateX(${x}px) rotate(${r}deg) scale(${pulse})`;
+      o.style.boxShadow=on?`0 0 0 ${8+6*Math.abs(Math.sin(e*3))}px rgba(249,201,0,.55)`:'none';
+      m.style.opacity=p; m.style.transform=`scale(${easeBack((e-0.5)/0.4)})`;
+      const b=o.querySelector('.badge'), bp=easeBack((e-0.8)/0.4);
+      b.style.opacity=clamp((e-0.8)/0.15); b.style.transform=`scale(${bp}) rotate(${6+r}deg)`;
+    } else { o.style.opacity=1-0.6*p; m.style.opacity=p; m.style.transform='none'; }
+  });
+  const fill=scene.querySelector('#fill'), fp=clamp((e-0.6)/0.2);
+  fill.textContent=fp>0.5?'ein':'___'; fill.style.transform=`scale(${fp>0.5?easeBack((e-0.7)/0.35):1})`;
+  const tip=scene.querySelector('.tip'), tp=easeOut((e-1.6)/0.4);
+  tip.style.opacity=tp; tip.style.transform=`translateY(${(1-tp)*80}px)`;
+}
+window.renderAt=function(t){
+  for(const s of TL){
+    const el=document.getElementById(s.id), on=t>=s.a&&t<s.b;
+    el.style.display=on?'block':'none'; if(!on) continue;
+    const e=t-s.a; enter(el,e);
+    if(s.id==='q') setTimer(el,10-e,e,false);
+    if(s.id==='r'){ setTimer(el,0,e,true); reveal(el,e); }
+    if(s.id==='cta') el.querySelector('.slogan').style.transform=`scale(${1+0.04*Math.sin(e*4)})`;
+  }
+  const f=document.getElementById('flash');
+  f.style.opacity=(t>=13&&t<13.25)?0.7*(1-(t-13)/0.25):0;
+};
+window.renderAt(0);
+</script>
+</body>
+</html>
