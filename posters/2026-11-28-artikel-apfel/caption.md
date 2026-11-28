@@ -17,3 +17,9 @@ Sprachtreff Akademie، Fès
 حقق الحلم ديالك
 
 #Deutsch #DeutschLernen #Artikel #derdiedas #Ausbildung #Deutschland #Fès #تعلم_الألمانية #SprachtreffAkademie
+
+---
+
+Canva template (editable): https://canva.link/1iim4wkvjsir6t1
+Pages 1–2 are the template. Pages 3–4 are leftovers from Canva's first draft (1080×1440) and should be deleted.
+Fonts to set by hand in Canva: Alexandria (headlines), Readex Pro (Arabic body), Space Mono (pills, labels, phone numbers).
