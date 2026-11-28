@@ -10,6 +10,8 @@ The audience is young Moroccans (about 17 to 30) who dream of Germany, and their
 
 The full source of truth is `references/brand-brief.md`. Read it before the first design of a session.
 
+**Talking to the user:** always reply in Moroccan Darija (Arabic letters), with simple beginner words and short steps, no jargon. See `CLAUDE.md`.
+
 ## Precedence
 - This skill wins over `brand-guidelines` (Anthropic colours), `tillwell-brand` (another company), and the `theme-factory` presets.
 - Use `canvas-design`, `frontend-design`, `brandkit` and `brand-identity` for craft (composition, type, layout quality) only, never for palette or logo.
