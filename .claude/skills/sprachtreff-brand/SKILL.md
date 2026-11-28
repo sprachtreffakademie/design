@@ -12,6 +12,8 @@ The full source of truth is `references/brand-brief.md`. Read it before the firs
 
 **Talking to the user:** always reply in Moroccan Darija (Arabic letters), with simple beginner words and short steps, no jargon. See `CLAUDE.md`.
 
+**Canva template:** every design also gets an editable Canva template (separate text, shape and image elements), and the reply gives its link. See `CLAUDE.md`.
+
 ## Precedence
 - This skill wins over `brand-guidelines` (Anthropic colours), `tillwell-brand` (another company), and the `theme-factory` presets.
 - Use `canvas-design`, `frontend-design`, `brandkit` and `brand-identity` for craft (composition, type, layout quality) only, never for palette or logo.
